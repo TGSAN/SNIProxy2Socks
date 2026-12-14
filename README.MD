@@ -1,6 +1,6 @@
 # SNIProxy2Socks
 
-基于 `.NET 10` 构建的高性能 **SNI 代理转 SOCKS5** 服务端，支持单端口 TCP / UDP 复用、多用户独立分流、HTTP / TLS / QUIC 域名嗅探、多协议加密 DNS（UDP / TCP / DoT / DoH）以及全链路 RFC 8305 Happy Eyeballs v2 双栈竞速。
+基于 `.NET` 构建的高性能 **SNI 代理转 SOCKS5** 服务端，支持单端口 TCP / UDP 复用、多用户独立分流、HTTP / TLS / QUIC 域名嗅探、多协议加密 DNS（UDP / TCP / DoT / DoH）以及全链路 RFC 8305 Happy Eyeballs v2 双栈竞速。
 
 ## 核心特性
 
@@ -18,7 +18,11 @@
   - 按 `happy_eyeballs_delay_ms` 错峰尝试，快速失败立即补位、首个可用连接胜出后零延迟切入转发。
 - **IPv4 / IPv6 双栈支持**：监听 `"::"` 时自动启用 `DualMode` 接受双栈入站，同时支持 IPv4 / IPv6 上游 DNS 与双栈目标出站。
 - **可选 DNS 劫持与系统 DNS 回退**：支持劫持经过 SOCKS5 的 53 端口 TCP/UDP DNS 查询，以及规则 DNS 全部无结果时不写缓存的系统 DNS 回退。
-- **NativeAOT 跨平台单文件发布**：结合 `StuDev.AotAnywhere`（Zig 交叉编译）与精简裁剪选项，无需安装 `.NET` 运行时或 ICU 多语言依赖即可运行。
+- **跨平台**：支持 AMD64/ARM64 架构处理器的以下系统：
+  - Windows
+  - macOS
+  - 使用 Glibc 的 Linux 发行版 (eg: Debian/Fedora/Arch)
+  - 使用 Musl 的 Linux 发行版 (eg: Alpine/OpenWRT/Harmony OS)
 
 ---
 
@@ -153,19 +157,6 @@ Options:
 ---
 
 ## 客户端接入示例
-
-### mihomo (Clash Meta)
-
-```yaml
-proxies:
-  - name: "SNIProxy-A"
-    type: socks5
-    server: 127.0.0.1
-    port: 1080
-    udp: true
-    username: ProxyA
-    password: "change-me-a"
-```
 
 ### curl
 
