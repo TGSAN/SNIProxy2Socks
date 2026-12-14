@@ -1,0 +1,39 @@
+{
+    "address": "127.0.0.1",
+    "port": 1080,
+    "settings": {
+        "cache_size": 10000,
+        "sniffer_http": true,
+        "sniffer_tls": true,
+        "sniffer_quic": true,
+        "dns_hijack": false,
+        "dns_fallback_system": false,
+        "happy_eyeballs_delay_ms": 250,
+        "log_level": "info"
+    },
+    "rule": {
+        "Direct": {
+            "password": "change-me-direct",
+            "dns": [
+                "udp://1.1.1.1:53",
+                "tcp://8.8.8.8:53",
+                "udp://[2606:4700:4700::1111]:53",
+                "tcp://[2001:4860:4860::8888]:53"
+            ]
+        },
+        "ProxyA": {
+            "password": "change-me-a",
+            "dns": [
+                "tls://dns-a.example.com:853",
+                "https://dns-a.example.com/dns-query"
+            ]
+        },
+        "ProxyB": {
+            "password": "change-me-b",
+            "dns": [
+                "tls://dns-b.example.com:853",
+                "https://dns-b.example.com/dns-query"
+            ]
+        }
+    }
+}
